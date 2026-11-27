@@ -1,0 +1,40 @@
+name: Public build
+run-name: build ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Build id
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BUILD_ID: ${{ inputs.id }}
+    steps:
+      - name: Validate id
+        run: |
+          [[ "$BUILD_ID" =~ ^[a-f0-9]{16}$ ]] || { echo bad id; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: builds/${{ inputs.id }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+          cache-disabled: true
+      - name: Build debug APK
+        working-directory: builds/${{ inputs.id }}
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: builds/${{ inputs.id }}/app/build/outputs/apk/debug/*.apk
+          retention-days: 1
