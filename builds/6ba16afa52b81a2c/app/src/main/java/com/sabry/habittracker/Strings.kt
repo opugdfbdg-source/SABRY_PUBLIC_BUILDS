@@ -1,0 +1,25 @@
+package com.sabry.habittracker
+
+object L {
+    const val appTitle = "تتبع العادات"
+    const val list = "العادات"
+    const val add = "إضافة عادة"
+    const val editTitle = "تعديل العادة"
+    const val newTitle = "عادة جديدة"
+    const val empty = "لا توجد عادات بعد"
+    const val search = "بحث عن عادة"
+    const val save = "حفظ"
+    const val delete = "حذف"
+    const val deleteQ = "هل أنت متأكد من الحذف؟"
+    const val cancel = "إلغاء"
+    const val required = "هذا الحقل مطلوب"
+    const val invalid = "رقم غير صالح"
+    const val stats = "الإحصائيات"
+    const val settings = "الإعدادات"
+    const val dark = "الوضع الداكن"
+    const val home = "الرئيسية"
+    const val monthTotal = "إجمالي هذا الشهر"
+    const val total = "الإجمالي"
+    const val noStats = "لا توجد إحصائيات بعد"
+    const val about = "البيانات محفوظة على جهازك فقط"
+}
